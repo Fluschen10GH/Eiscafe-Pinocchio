@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Eiscafe Pinocchio – Echtes Eis. Echte Freude.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #F5EFE0;
+      --bg-card: #FBF7F0;
+      --bg-cream: #FFFDF8;
+      --accent-rose: #D4788A;
+      --accent-rose-dark: #b35b70;
+      --accent-pistachio: #7A9E7E;
+      --text-dark: #2C2318;
+      --text-muted: #8C7B6B;
+      --radius-card: 14px;
+      --shadow-soft: 0 10px 25px rgba(0, 0, 0, 0.04);
+      --transition-fast: 0.2s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background: linear-gradient(
+        135deg,
+        #f5efe0 0%,
+        #fbf7f0 40%,
+        #fffdf8 100%
+      );
+      background-size: 200% 200%;
+      animation: softGradient 30s ease-in-out infinite;
+    }
+
+    @keyframes softGradient {
+      0% {
+        background-position: 0% 0%;
+      }
+      50% {
+        background-position: 100% 100%;
+      }
+      100% {
+        background-position: 0% 0%;
+      }
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page-wrapper {
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Sticky Header */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(245, 239, 224, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(140, 123, 107, 0.18);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 1.5rem;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .logo-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.06em;
+    }
+
+    .logo-sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-link {
+      position: relative;
+      padding-bottom: 0.1rem;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent-rose);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+      white-space: nowrap;
+      background: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-rose);
+      color: #FFFDF8;
+      box-shadow: 0 8px 18px rgba(212, 120, 138, 0.25);
+      border-color: var(--accent-rose);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-rose-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(212, 120, 138, 0.32);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-rose);
+      border-color: var(--accent-rose);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 120, 138, 0.08);
+    }
+
+    .btn-small {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Nav */
+
+    .nav-toggle {
+      display: none;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 0.4rem;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--text-dark);
+      margin: 3px 0;
+      border-radius: 999px;
+      transition: transform var(--transition-fast), opacity var(--transition-fast);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        position: fixed;
+        inset: 56px 0 auto 0;
+        background: rgba(245, 239, 224, 0.98);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.75rem 1.5rem 1rem;
+        gap: 0.75rem;
+        transform: translateY(-120%);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      nav.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .header-inner {
+        padding-inline: 1rem;
+      }
+
+      .btn-header {
+        display: none;
+      }
+    }
+
+    /* Section base */
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 2.5rem 0;
+      }
+    }
+
+    .section-label {
+      font-family: "Courier Prime", monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.1rem;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 640px;
+    }
+
+    .wave-divider {
+      width: 120px;
+      height: 12px;
+      margin: 1.5rem 0;
+      background-image: radial-gradient(circle at 0 0, var(--accent-rose) 2px, transparent 2px);
+      background-size: 12px 12px;
+      mask-image: linear-gradient(to right, transparent 0, black 20%, black 80%, transparent 100%);
+      opacity: 0.7;
+    }
+
+    .bg-ice-illustration {
+      position: absolute;
+      inset: auto -40px 0 auto;
+      width: 180px;
+      height: 180px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .bg-ice-illustration svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HERO */
+
+    .hero {
+      position: relative;
+      padding-top: 3rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 2.6rem;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-visual {
+      position: relative;
+      padding: 1.5rem;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #FBF7F0, #FFFDF8);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .hero-visual-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      font-family: "Courier Prime", monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-rose);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-visual-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-visual-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag-pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 120, 138, 0.35);
+      background: rgba(212, 120, 138, 0.06);
+      color: var(--text-muted);
+    }
+
+    /* TRUST STRIP */
+
+    .trust-strip {
+      background: var(--bg-cream);
+      border-radius: 18px;
+      padding: 1rem 1.25rem;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 0.5rem;
+    }
+
+    .trust-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: "Courier Prime", monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .trust-icon {
+      font-size: 1rem;
+    }
+
+    @media (max-width: 768px) {
+      .trust-items {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* WHY PINOCCHIO */
+
+    .why-section {
+      background: var(--bg-cream);
+      border-radius: 22px;
+      padding: 2.25rem 1.75rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      margin-top: 1.75rem;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .why-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .why-item-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .why-item-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* REVIEWS */
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .reviews-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .review-card {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      padding: 1.25rem 1.25rem 1.4rem;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .review-wave {
+      width: 100%;
+      height: 8px;
+      margin-bottom: 0.75rem;
+      background-image: radial-gradient(circle at 0 0, var(--accent-rose) 2px, transparent 2px);
+      background-size: 12px 12px;
+      opacity: 0.7;
+    }
+
+    .review-stars {
+      color: var(--accent-rose);
+      font-size: 0.9rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* SEASON */
+
+    .season-note {
+      margin-top: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* INFO & FEATURES */
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .info-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .info-block {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 1.5rem 1.5rem 1.6rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .info-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.2rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .info-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .info-tag {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* VISIT / ADDRESS */
+
+    .visit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 1.75rem;
+      margin-top: 1.75rem;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 900px) {
+      .visit-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .visit-details {
+      background: var(--bg-card);
+      border-radius: 18px;
+      padding: 1.5rem 1.5rem 1.6rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .visit-item {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .visit-icon {
+      font-size: 1.1rem;
+      min-width: 1.1rem;
+    }
+
+    .visit-label {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .visit-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .visit-ambient {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 420px;
+    }
+
+    /* Modal Eissorten */
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 35, 24, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-cream);
+      border-radius: 18px;
+      max-width: 640px;
+      width: 90%;
+      padding: 1.75rem 1.5rem 1.5rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.6rem;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 1.4rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-body {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .modal-list {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    .modal-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+    }
+
+    /* Footer */
+
+    footer {
+      margin-top: 3rem;
+      padding: 2.5rem 0 2rem;
+      background: linear-gradient(to bottom, rgba(212, 120, 138, 0.06), rgba(245, 239, 224, 1));
+      border-top: 1px solid rgba(140, 123, 107, 0.18);
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .footer-wave {
+      width: 140px;
+      height: 10px;
+      margin-bottom: 1.5rem;
+      background-image: radial-gradient(circle at 0 0, var(--accent-rose) 2px, transparent 2px);
+      background-size: 12px 12px;
+      opacity: 0.7;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-logo-main {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.08em;
+    }
+
+    .footer-logo-sub {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-slogan {
+      font-style: italic;
+    }
+
+    @media (max-width: 640px) {
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- HEADER -->
+    <header>
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-main">Pinocchio</div>
+          <div class="logo-sub">Eiscafé · Peiting</div>
+        </div>
+
+        <button class="nav-toggle" aria-label="Navigation öffnen">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav>
+          <button class="nav-link" data-scroll-target="#eissorten">Eissorten</button>
+          <button class="nav-link" data-scroll-target="#versprechen">Unser Versprechen</button>
+          <button class="nav-link" data-scroll-target="#bewertungen">Bewertungen</button>
+          <button class="nav-link" data-scroll-target="#infos">Infos & Ausstattung</button>
+          <button class="btn btn-primary btn-small btn-header" id="mapsButton">
+            So finden Sie uns
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-inner fade-in">
+          <div>
+            <div class="section-label">Eiscafé · Hauptplatz 13 · 86971 Peiting</div>
+            <h1 class="hero-title">Peiting's liebstes Eiscafé.</h1>
+            <p class="hero-subtitle">
+              Handgemachtes Eis mit echten Zutaten — liebevoll angerichtet, mit Herz serviert.
+              Ein Ort, an dem man bleiben möchte, nicht nur kurz vorbeischaut.
+            </p>
+
+            <div class="hero-ctas">
+              <button class="btn btn-primary" id="openEissorten">
+                Unsere Eissorten
+              </button>
+              <button class="btn btn-outline" id="mapsButtonSecondary">
+                So finden Sie uns
+              </button>
+            </div>
+
+            <div class="wave-divider"></div>
+
+            <p class="hero-note">
+              Echtes Eis. Echte Freude. Kein Kettenrestaurant, kein Schnellimbiss — ein Eiscafé mit Seele,
+              echten Zutaten und Menschen, die ihren Beruf mit Leidenschaft ausüben.
+            </p>
+
+            <div class="trust-strip" style="margin-top:1.75rem;">
+              <div class="trust-items">
+                <div class="trust-item">
+                  <span class="trust-icon">⭐</span>
+                  <span>4,5 · Google Bewertung</span>
+                </div>
+                <div class="trust-item">
+                  <span class="trust-icon">🍦</span>
+                  <span>Handwerkliches Eis</span>
+                </div>
+                <div class="trust-item">
+                  <span class="trust-icon">😊</span>
+                  <span>Freundlicher Service</span>
+                </div>
+                <div class="trust-item">
+                  <span class="trust-icon">🅿️</span>
+                  <span>Parkplätze vorhanden</span>
+                </div>
+                <div class="trust-item">
+                  <span class="trust-icon">€</span>
+                  <span>Gutes Preis-Leistungs-Verhältnis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-visual-inner">
+              <div class="hero-badge">Echtes Eis · Echtes Handwerk</div>
+              <div class="hero-visual-title">Südeuropäische Leichtigkeit trifft bayerische Gemütlichkeit.</div>
+              <p class="hero-visual-text">
+                Von klassischen Kugeln bis zu liebevoll angerichteten Eisbechern — bei uns steht Qualität
+                vor Masse. Jede Portion wird mit Sorgfalt und einem Lächeln serviert.
+              </p>
+              <div class="hero-tags">
+                <span class="tag-pill">Hausgemachte Sorten</span>
+                <span class="tag-pill">Großzügige Portionen</span>
+                <span class="tag-pill">Faire Preise</span>
+                <span class="tag-pill">Beliebt in der Region</span>
+              </div>
+            </div>
+
+            <!-- Dezente SVG-Illustration im Hintergrund -->
+            <div class="bg-ice-illustration" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <defs>
+                  <linearGradient id="coneGrad" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#D4788A" stop-opacity="0.7" />
+                    <stop offset="100%" stop-color="#7A9E7E" stop-opacity="0.7" />
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#coneGrad)" stroke-width="4" stroke-linecap="round">
+                  <path d="M100 30 C80 40 70 60 75 80 C80 100 95 110 110 115 C125 120 140 115 150 100 C160 85 160 65 150 50 C140 35 120 25 100 30 Z" />
+                  <path d="M105 115 L85 170 C83 176 88 182 95 182 L135 182 C142 182 147 176 145 170 L125 115" />
+                  <path d="M95 140 L135 140" />
+                  <path d="M90 155 L140 155" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EISSORTEN (Modal-Trigger) -->
+      <section id="eissorten">
+        <div class="container fade-in">
+          <div class="section-label">Sorten & Becher</div>
+          <h2 class="section-title">Unsere Eissorten</h2>
+          <p class="section-subtitle">
+            Wir bieten eine große Auswahl an klassischen und besonderen Eissorten sowie liebevoll
+            zusammengestellten Eisbechern. Die genaue Liste der Sorten und Becher kann sich je nach Saison
+            und Tag leicht ändern.
+          </p>
+          <p class="season-note">
+            Mit einem Klick auf „Unsere Eissorten" öffnet sich eine Übersicht aller Sorten und Becher.
+            Diese kannst du jederzeit aktualisieren, wenn sich das Angebot ändert.
+          </p>
+        </div>
+      </section>
+
+      <!-- WARUM PINOCCHIO / VERSPRECHEN -->
+      <section id="versprechen">
+        <div class="container fade-in">
+          <div class="section-label">Unser Versprechen</div>
+          <h2 class="section-title">Kein Pulver. Kein Kompromiss.</h2>
+          <p class="section-subtitle">
+            Eiscafe Pinocchio steht für echtes Handwerk, echte Zutaten und liebevolle Präsentation.
+            Was auf der Karte steht, steckt auch im Becher — ohne Abkürzungen.
+          </p>
+
+          <div class="why-section">
+            <div class="why-grid">
+              <div>
+                <h3 class="why-item-title">Echte Zutaten</h3>
+                <p class="why-item-text">
+                  Wir arbeiten mit echten Früchten, echten Zutaten und ehrlichen Rezepten.
+                  Kein Pulver, keine künstliche Show — sondern Eis, das man mit gutem Gefühl genießen kann.
+                </p>
+              </div>
+              <div>
+                <h3 class="why-item-title">Liebevoll angerichtet</h3>
+                <p class="why-item-text">
+                  Jeder Becher ist ein kleines Kunstwerk — für Augen und Gaumen.
+                  Dekoration, Komposition und Portionen werden mit Sorgfalt und Freude vorbereitet.
+                </p>
+              </div>
+              <div>
+                <h3 class="why-item-title">Herz dahinter</h3>
+                <p class="why-item-text">
+                  Ein freundliches Team, das Gäste willkommen heißt und sich Zeit nimmt.
+                  Viele Besucher kommen immer wieder — wegen des Eises und wegen der Atmosphäre.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-ice-illustration" style="left:-40px; right:auto; bottom:-10px;" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <g fill="none" stroke="#D4788A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+                  <circle cx="100" cy="70" r="32" />
+                  <path d="M80 90 L70 150 C68 160 75 168 85 168 L115 168 C125 168 132 160 130 150 L120 90" />
+                  <path d="M88 110 Q100 120 112 110" />
+                  <path d="M90 125 Q100 132 110 125" />
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEWERTUNGEN -->
+      <section id="bewertungen">
+        <div class="container fade-in">
+          <div class="section-label">Stimmen unserer Gäste</div>
+          <h2 class="section-title" style="font-style:italic;">Was unsere Gäste sagen</h2>
+          <p class="section-subtitle">
+            Viele Gäste kommen seit Jahren immer wieder. Hier ein Eindruck davon, wie sie das Eiscafe
+            Pinocchio erleben — anonym, aber ehrlich:
+          </p>
+
+          <div class="reviews-grid">
+            <article class="review-card">
+              <div class="review-wave"></div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">
+                „Das Eis ist handwerklich top und die Kugeln haben eine ordentliche Größe.
+                Man merkt, dass hier Wert auf Qualität gelegt wird."
+              </p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-wave"></div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">
+                „Liebevoll angerichtete Becher, freundlicher Service und eine gemütliche Atmosphäre.
+                Für uns ein fester Bestandteil im Sommer."
+              </p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-wave"></div>
+              <div class="review-stars">★★★★☆</div>
+              <p class="review-text">
+                „Große Auswahl, faire Preise und ein schöner Platz zum Sitzen.
+                Besonders die hausgemachten Sorten sind zu empfehlen."
+              </p>
+            </article>
+
+            <article class="review-card">
+              <div class="review-wave"></div>
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">
+                „Gemütlich, zwanglos und kinderfreundlich. Ideal für einen Eis-Nachmittag mit der Familie
+                oder einen kurzen Stopp zwischendurch."
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SAISON & ANGEBOT -->
+      <section>
+        <div class="container fade-in">
+          <div class="section-label">Saison & Angebot</div>
+          <h2 class="section-title">Frisch. Saisonal. Immer anders.</h2>
+          <p class="section-subtitle">
+            Eiscafe Pinocchio ist vor allem in den warmen Monaten geöffnet und bietet dann eine große
+            Auswahl an frischen Eissorten und Bechern. Je nach Saison und Wetter kann sich das Angebot
+            leicht verändern.
+          </p>
+          <p class="season-note">
+            Im Winter ist das Eiscafé in der Regel geschlossen oder mit stark reduziertem Angebot geöffnet.
+            Die aktuell verfügbaren Sorten erfährst du am besten direkt vor Ort — so bleibt jede Kugel
+            eine kleine Überraschung.
+          </p>
+        </div>
+      </section>
+
+      <!-- INFOS & AUSSTATTUNG -->
+      <section id="infos">
+        <div class="container fade-in">
+          <div class="section-label">Infos & Ausstattung</div>
+          <h2 class="section-title">Gut zu wissen</h2>
+          <p class="section-subtitle">
+            Eiscafe Pinocchio soll für möglichst viele Menschen ein angenehmer Ort sein — ob allein,
+            mit Familie, mit Freunden oder in der Gruppe. Hier ein Überblick über Barrierefreiheit,
+            Serviceoptionen und Ausstattung.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-block">
+              <h3 class="info-title">Barrierefreiheit & Service</h3>
+              <ul class="info-list">
+                <li><span class="info-tag">Barrierefreiheit:</span> Rollstuhlgerechter Parkplatz</li>
+                <li>Rollstuhlgerechter Eingang</li>
+                <li><span class="info-tag">Serviceoptionen:</span> Speisen vor Ort</li>
+                <li>Zum Mitnehmen</li>
+                <li>Kein Lieferdienst</li>
+                <li><span class="info-tag">Speiseoptionen:</span> Bedienung am Tisch</li>
+              </ul>
+            </div>
+
+            <div class="info-block">
+              <h3 class="info-title">Ambiente, Zahlungen & Kinder</h3>
+              <ul class="info-list">
+                <li><span class="info-tag">Ambiente:</span> Gemütlich, zwanglos</li>
+                <li><span class="info-tag">Publikum:</span> Gruppen willkommen</li>
+                <li><span class="info-tag">Planung:</span> Schneller Einkauf möglich</li>
+                <li><span class="info-tag">Zahlungen:</span> Debitkarten</li>
+                <li>Mobile Zahlungen per NFC</li>
+                <li>Kreditkarten</li>
+                <li><span class="info-tag">Kinder:</span> Kinderfreundlich</li>
+                <li><span class="info-tag">Angebote:</span> Kaffee und Eis</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADRESSE & ÖFFNUNGSZEITEN -->
+      <section>
+        <div class="container fade-in">
+          <div class="section-label">Adresse & Öffnungszeiten</div>
+          <h2 class="section-title">So finden Sie uns</h2>
+          <p class="section-subtitle">
+            Zentral am Hauptplatz in Peiting gelegen — ideal erreichbar zu Fuß, mit dem Fahrrad oder
+            mit dem Auto. Parkplätze befinden sich direkt in der Nähe.
+          </p>
+
+          <div class="visit-grid">
+            <div class="visit-details">
+              <ul class="visit-list">
+                <li class="visit-item">
+                  <span class="visit-icon">📍</span>
+                  <span>
+                    <span class="visit-label">Adresse:</span><br />
+                    Hauptpl. 13, 86971 Peiting
+                  </span>
+                </li>
+                <li class="visit-item">
+                  <span class="visit-icon">📞</span>
+                  <span>
+                    <span class="visit-label">Telefon:</span><br />
+                    [Telefonnummer einfügen]
+                  </span>
+                </li>
+                <li class="visit-item">
+                  <span class="visit-icon">🕐</span>
+                  <span>
+                    <span class="visit-label">Öffnungszeiten:</span><br />
+                    Freitag: 09:00–21:00<br />
+                    Samstag: 09:00–21:00<br />
+                    Sonntag: 09:00–21:00<br />
+                    Montag: 09:00–21:00<br />
+                    Dienstag: Geschlossen<br />
+                    Mittwoch: 09:00–21:00<br />
+                    Donnerstag: 09:00–21:00
+                  </span>
+                </li>
+              </ul>
+
+              <button class="btn btn-primary" id="mapsButtonBottom">
+                So finden Sie uns · Google Maps
+              </button>
+
+              <p class="visit-note">
+                Rollstuhlgerechter Parkplatz und Eingang sind vorhanden. So wird der Besuch bei uns
+                angenehm und unkompliziert.
+              </p>
+            </div>
+
+            <div>
+              <p class="visit-ambient">
+                Stell dir vor: Ein warmer Nachmittag, ein liebevoll angerichteter Eisbecher vor dir,
+                freundliche Stimmen um dich herum und der Duft von frischen Waffeln in der Luft.
+                Genau dieses Gefühl möchten wir dir im Eiscafe Pinocchio schenken.
+              </p>
+              <div class="wave-divider"></div>
+              <p class="visit-note">
+                Mit einem Klick auf „So finden Sie uns" öffnet sich Google Maps direkt mit unserer
+                Adresse — damit du ohne Umwege bei uns ankommst.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-wave"></div>
+
+        <div class="footer-top">
+          <div>
+            <div class="footer-logo-main">Pinocchio</div>
+            <div class="footer-logo-sub">Eiscafé · Peiting</div>
+          </div>
+          <div class="footer-links">
+            <a href="#impressum">Impressum</a>
+            <a href="#datenschutz">Datenschutz</a>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-slogan">„Echtes Eis. Echte Freude."</div>
+          <div>Beliebt in der gesamten Region Peiting / Schongau.</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MODAL: EISSORTEN -->
+  <div class="modal-backdrop" id="eissortenModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">Eissorten & Becher</h3>
+        <button class="modal-close" aria-label="Schließen">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>
+          Hier können alle aktuellen Eissorten und Eisbecher des Eiscafe Pinocchio übersichtlich
+          dargestellt werden. Die Liste lässt sich jederzeit anpassen, wenn sich das Angebot ändert.
+        </p>
+        <ul class="modal-list" id="eissortenList">
+          <!-- Platzhalter – du kannst hier später die echten Sorten/Becher einfügen -->
+          <li>• Beispiel: Vanille, Schokolade, Erdbeere, Stracciatella</li>
+          <li>• Beispiel: Hausbecher, Fruchtbecher, Schokobecher, Kinderbecher</li>
+        </ul>
+        <p class="modal-hint">
+          Sobald du mir die vollständige Liste der Sorten und Becher geschickt hast, kann dieser Bereich
+          mit den echten Namen und Beschreibungen befüllt werden.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Smooth scroll for nav links
+    function scrollToTarget(selector) {
+      const el = document.querySelector(selector);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const offset = window.pageYOffset + rect.top - 80;
+      window.scrollTo({ top: offset, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-scroll-target]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.getAttribute("data-scroll-target");
+        if (target) scrollToTarget(target);
+      });
+    });
+
+    // Mobile nav toggle
+    const navToggle = document.querySelector(".nav-toggle");
+    const nav = document.querySelector("header nav");
+
+    if (navToggle && nav) {
+      navToggle.addEventListener("click", () => {
+        nav.classList.toggle("open");
+        navToggle.classList.toggle("open");
+      });
+    }
+
+    // Fade-in on scroll
+    const fadeEls = document.querySelectorAll(".fade-in");
+    const observer = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    fadeEls.forEach(el => observer.observe(el));
+
+    // Google Maps buttons – direkte Adresse
+    function openMaps() {
+      const query = encodeURIComponent("Hauptpl. 13, 86971 Peiting, Deutschland");
+      window.open("https://www.google.com/maps/search/?api=1&query=" + query, "_blank");
+    }
+
+    const mapsButton = document.getElementById("mapsButton");
+    const mapsButtonSecondary = document.getElementById("mapsButtonSecondary");
+    const mapsButtonBottom = document.getElementById("mapsButtonBottom");
+
+    [mapsButton, mapsButtonSecondary, mapsButtonBottom].forEach(btn => {
+      if (btn) {
+        btn.addEventListener("click", openMaps);
+      }
+    });
+
+    // Modal Eissorten
+    const eissortenModal = document.getElementById("eissortenModal");
+    const openEissortenBtn = document.getElementById("openEissorten");
+    const modalCloseBtn = eissortenModal ? eissortenModal.querySelector(".modal-close") : null;
+
+    function openModal() {
+      if (!eissortenModal) return;
+      eissortenModal.classList.add("open");
+    }
+
+    function closeModal() {
+      if (!eissortenModal) return;
+      eissortenModal.classList.remove("open");
+    }
+
+    if (openEissortenBtn) {
+      openEissortenBtn.addEventListener("click", openModal);
+    }
+
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener("click", closeModal);
+    }
+
+    if (eissortenModal) {
+      eissortenModal.addEventListener("click", (e) => {
+        if (e.target === eissortenModal) {
+          closeModal();
+        }
+      });
+    }
+  </script>
+</body>
+</html>
